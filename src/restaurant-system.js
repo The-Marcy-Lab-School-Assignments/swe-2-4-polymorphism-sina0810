@@ -11,43 +11,48 @@ class MenuItem {
   }
 }
 
-class Entree {
+class Entree extends MenuItem{
   constructor(name, price, protein) {
-    this.name = name;
-    this.price = price;
+    super(name,price)
     this.protein = protein;
   }
 
-  getEntreeDescription() {
-    return `$${this.price} - ${this.name} (${this.protein})`;
+  getDescription() {
+    return `${super.getDescription()} (${this.protein})`;
   }
 }
 
-class Dessert {
+class Dessert extends MenuItem{
   constructor(name, price, isGlutenFree) {
-    this.name = name;
-    this.price = price;
-    this.isGlutenFree = isGlutenFree;
+    super(name, price)
+    this.isGlutenFree;
   }
 
-  getDessertDescription() {
-    if (this.isGlutenFree) {
-      return `$${this.price} - ${this.name} [GF]`;
+  getDescription() {
+     if(this.isGlutenFree = true){
+      return (`${super.getDescription()}`);
+    
+     }
     }
-    return `$${this.price} - ${this.name}`;
   }
+
+
+class Beverage extends MenuItem{
+constructor(name, price, size){
+super(name, price)
+this.size = size
 }
-
-class Beverage {
-
+getDescription(){
+  return (`${super.getDescription()} (${this.size})`)
+}
 }
 
 const printDescriptions = (menu) => {
   menu.forEach((item) => {
-    if (item instanceof Entree) {
-      console.log(item.getEntreeDescription());
-    } else if (item instanceof Dessert) {
-      console.log(item.getDessertDescription());
+    if (item === Entree) {
+      console.log(item.getDescription());
+    } else if (item === Dessert) {
+      console.log(item.getDescription());
     } else {
       console.log(item.getDescription());
     }

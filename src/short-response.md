@@ -50,7 +50,8 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
-
+This is **polymorphism** because we have created a variable that holds the value, such as: properites and methods of all `shapes`,
+- And then we used a callback method to get all the areas. 
 ---
 
 ## Prompt 2
@@ -111,3 +112,35 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+This is how I would've write: 
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() { 
+    return `Playing media: ${this.title}`; 
+  }
+}
+
+class Song extends Media{
+  constructor(title, artist) {
+    super(title)
+    this.artist = artist;
+  }
+  playSong() {
+    return `♪ Playing "${this.title}" by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media{
+  constructor(title, host) {
+    super(title)
+    this.host = host;
+  }
+  playPodcast() {
+    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+```
+- Now if we want to add a `Video` class we only have to extend it from **Media** class and add new properties and methods to our new `Video` class.
